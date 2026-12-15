@@ -43,7 +43,8 @@ and [players/](players/README.md), one profile per player with their taste and p
   Archidekt's rich text, and `config` reads account settings.
 - **`scripts/`**: command-line tools. Each one's docstring is its usage (`--help`).
 - **`docs/apis.md`**: what we know about each site's API. Read it before changing a client.
-- **`.claude/skills/commander-deck`**: the agent workflow for building, tuning and uploading decks.
+- **`.claude/skills/commander-deck`**: the agent workflow for building, tuning and uploading
+  decks, and for reviewing one before a game.
 - **`tests/`**: offline tests. Run them with `python3 -m unittest discover tests`.
 
 ## License

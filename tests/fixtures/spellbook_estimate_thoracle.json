@@ -87,6 +87,7 @@
    "controlSomeOpponents": false,
    "combo": {
     "id": "742-1295",
+    "requires": [],
     "uses": [
      {
       "card": {

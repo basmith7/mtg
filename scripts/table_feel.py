@@ -30,13 +30,8 @@ def feel(path, max_gc):
     classified = {n: patterns.classify(data[n]) for n in spells}
     est = spellbook.estimate_bracket(cmdrs, list(cards))
     fl = brackets.flags(classified, est and est['cards'])
-    mv = brackets.mana_value(data)
     gcs = [n for n in cards if data.get(n, {}).get('game_changer')]
-    official = brackets.official(gcs, fl,
-                                 [{**c, 'fast': brackets.is_fast(c, mv)} for c in est['combos']] if est else [])
-    if not est:
-        official[1].append('combos not checked')
-    house = brackets.house(gcs, fl, [], max_gc)  # fast combos already show in the official reasons
+    house = brackets.house(gcs, fl, [], max_gc)  # fast infinite combos are check_commander's to find
     salt = scores.salt_summary(spells, edhrec.salt(spells))
     share = scores.table_share(classified)
 
@@ -53,7 +48,10 @@ def feel(path, max_gc):
         if names or tag in ALWAYS:
             kinds.append(f'{label} {len(names)}' + (f' ({", ".join(names)})' if 0 < len(names) <= NAME_UP_TO else ''))
     print(f'   table: {share:.0%} of spells touch other players · ' + ' · '.join(kinds))
-    print(f'   Rule 0: "{brackets.pitch(official, house, fl, salt, share)}"')
+    if est:
+        print(f'   Rule 0: "{brackets.pitch(brackets.official(gcs, fl, est["combos"]), house, fl, salt, share)}"')
+    else:  # a missed combo or land-denial card would make the sentence untrue
+        print('   Rule 0: skipped, Spellbook unavailable')
 
 
 def main():

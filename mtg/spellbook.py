@@ -39,11 +39,20 @@ def find_combos(commanders, cards):
             'almost': [_combo(v, names) for v in r['almostIncluded']]}
 
 
+def _two_card(c):
+    """Two cards and nothing more. Spellbook's own flags also cover longer combos (a third piece that is the
+    commander or a tutor), so they only decide which pairs count: the definite ones, and the arguable ones
+    (Dualcaster Mage + Twinflame) that are `relevant`, meaning they win without another payoff."""
+    v = c['combo']
+    pair = len({u['card']['name'] for u in v['uses']}) <= 2 and not v['requires']
+    return pair and (c['definitelyTwoCard'] or (c['arguablyTwoCard'] and c['relevant']))
+
+
 def estimate_bracket(commanders, cards):
     """Spellbook's bracket estimate (same arguments as find_combos), or None if the call fails.
     {'tag': 'P', 'name': 'Powerful', 'cards': [{'name', 'game_changer', 'mass_land_denial', 'extra_turn',
     'banned'}], 'combos': [{'id', 'cards', 'bracket', 'two_card', 'speed', 'lock', 'tag'}]}.
-    `cards` holds only the cards Spellbook flags; `two_card` is its `definitelyTwoCard`; a combo's `tag`
+    `cards` holds only the cards Spellbook flags; `two_card` is from _two_card; a combo's `tag`
     is its own bracket tag and `bracket` that tag's name (as in find_combos)."""
     try:
         r = http.request('POST', f'{API}/estimate-bracket', _body(commanders, cards))
@@ -56,7 +65,7 @@ def estimate_bracket(commanders, cards):
             'combos': [{'id': c['combo']['id'],
                         'cards': [u['card']['name'] for u in c['combo']['uses'] for _ in range(u['quantity'])],
                         'bracket': BRACKET_TAGS.get(c['combo']['bracketTag'], c['combo']['bracketTag']),
-                        'two_card': c['definitelyTwoCard'], 'speed': c['speed'], 'lock': c['lock'],
+                        'two_card': _two_card(c), 'speed': c['speed'], 'lock': c['lock'],
                         'tag': c['combo']['bracketTag']}
                        for c in r['combos']],
         }

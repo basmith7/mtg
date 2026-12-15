@@ -1,6 +1,6 @@
 ---
 name: commander-deck
-description: Use when the player wants a Magic deck built, tuned, imported or put on Archidekt — "build a <commander> deck", "find me a commander", "something weird", "challenge deck", "improve this deck", "add this deck (link) to Archidekt", "write a primer", or when they say how a game with one of their decks went.
+description: Use when the player wants a Magic deck built, tuned, imported or put on Archidekt — "build a <commander> deck", "find me a commander", "something weird", "challenge deck", "improve this deck", "add this deck (link) to Archidekt", "write a primer", when they're about to play a deck and want it reviewed ("I'm playing <deck> tonight", "what bracket is this?"), or when they say how a game with one of their decks went.
 ---
 
 # Commander deck workflow
@@ -49,7 +49,7 @@ flavour word or year) and the Scryfall query for its pool. Build from that query
    fix them or justify them (the rule is moderation). Fun late combos are fine; fast infinite combos
    (pieces totalling 6 MV or less, or rated Ruthless/Banned by Spellbook) are not. `--near` shows
    combos one card away, for suggestions or to avoid half-building one.
-   Its bracket line (official, Spellbook, house) answers the pregame "what bracket is it?".
+   Its bracket line shows the official, Spellbook and house verdicts; *Before a game* says how to read it.
 4. **Check how it feels to the table.** `scripts/table_feel.py <file>` shows salt, how much of the deck
    touches other players, stax / theft / goad counts and a Rule 0 pitch; `scripts/originality.py <file>`
    shows how much of it is the same 99 every deck runs, overlap with the player's other decks, synergy
@@ -100,6 +100,30 @@ confirm first).
 The deck is done when it's on Archidekt; deck files aren't committed. Report the Archidekt link, the
 swaps and why, checker output, Game Changers used, and anything unverified. Changes to `RULES.md`, a
 profile in `players/` or the tools go on a branch with a PR.
+
+## Before a game
+The player names a deck they're about to play and wants to know where it stands. This is a review: report,
+and leave the deck alone unless they pick a change.
+
+1. **Pull it fresh**, then read the player's play log for this deck. If today is past a WotC check-in date in
+   RULES.md's bracket section, read that update first and bring RULES.md and `mtg/brackets.py` up to date.
+2. **Run** `check_commander.py`, `table_feel.py` and `deck_stats.py` on it.
+3. **Judge the bracket.** The script counts flags; you decide what holds at a real table, in both directions.
+   If Spellbook was unavailable, rerun before judging.
+   - *Too high:* read the oracle text behind each official reason. Land-denial flags land on cards that rarely
+     touch lands (Tainted Aether), and some two-card combos need a third piece or a big board to work.
+   - *Too low:* read the included-combos list for combos the official line left out that play as two cards
+     (a tutor or the rest of the deck supplies the third), and look for recursion around a lone extra-turn card.
+   - *Speed:* estimate the turn it wins from the goldfish sim, curve and play log, and compare it with RULES.md's
+     turns column. Say when it's clearly faster or slower than its bracket, and that it's an estimate.
+4. **Report**, in this order:
+   - The bracket to announce, and why, with your ruling on each reason and combo. If you overruled the script, say what it printed.
+   - The fewest cuts that would drop it one bracket from your verdict, by card name.
+   - Anything that stops it being played: not 100 cards, a banned or off-colour card.
+   - House-rule breaks that survive step 3, and anything the play log says flopped and is still in the list.
+   - One Rule 0 sentence for the table. Write your own if you overruled anything: the script's repeats its flags.
+
+The review is done when every official reason and every included combo is upheld or overruled by name.
 
 ## After games
 When the player says how a game went, add an entry to the play log in `players/<player>.md` and update
