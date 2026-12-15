@@ -111,13 +111,13 @@ and leave the deck alone unless they pick a change.
 3. **Judge the bracket.** The script counts flags; you decide what holds at a real table, in both directions.
    If Spellbook was unavailable, rerun before judging.
    - *Too high:* read the oracle text behind each official reason. Land-denial flags land on cards that rarely
-     touch lands (Tainted Aether), and some "two-card" combos list three cards or need a third piece to work.
-   - *Too low:* read the included-combos list for two-card loops the official line left out, and look for
-     recursion around a lone extra-turn card.
+     touch lands (Tainted Aether), and some two-card combos need a third piece or a big board to work.
+   - *Too low:* read the included-combos list for combos the official line left out that play as two cards
+     (a tutor or the rest of the deck supplies the third), and look for recursion around a lone extra-turn card.
    - *Speed:* estimate the turn it wins from the goldfish sim, curve and play log, and compare it with RULES.md's
      turns column. Say when it's clearly faster or slower than its bracket, and that it's an estimate.
 4. **Report**, in this order:
-   - The bracket to announce, and why. If you overruled the script, say what it printed.
+   - The bracket to announce, and why, with your ruling on each reason and combo. If you overruled the script, say what it printed.
    - The fewest cuts that would drop it one bracket from your verdict, by card name.
    - Anything that stops it being played: not 100 cards, a banned or off-colour card.
    - House-rule breaks that survive step 3, and anything the play log says flopped and is still in the list.

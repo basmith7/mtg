@@ -76,8 +76,8 @@ def _extra_turns(flags):
 
 def official(gcs, flags, combos):
     """(bracket, [reasons]). gcs: Game Changer names; flags: from flags(); combos: dicts with 'cards' and
-    'two_card' (spellbook.estimate_bracket combos; some two-card ones list a third card, the commander or a
-    tutor). From Bracket 4 up, every reason the deck is above Bracket 3 is listed, highest bracket first."""
+    'two_card' (spellbook.estimate_bracket combos). From Bracket 4 up, every reason the deck is above
+    Bracket 3 is listed, highest bracket first."""
     n, fast = len(gcs), [g for g in gcs if g in FAST_MANA]
     found = [(5, why) for why in _mld(flags)]  # (bracket, reason)
     if gcs:

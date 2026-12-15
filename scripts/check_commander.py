@@ -45,8 +45,9 @@ def show_combos(cmdrs, cards, data, near):
         fast = ' FAST' if brackets.is_fast(c, mv) else ''
         out.append(f'   {tag}{" + ".join(c["cards"])} [{c["bracket"]}] total MV {"?" if t is None else t}{fast}')
         out.append(f'      -> {"; ".join(c["results"])}')
-        if c['prerequisites'] and not tag:
-            out.append(f'      needs: {c["prerequisites"].replace(chr(10), " ")}')
+        needs = c['templates'] + ([c['prerequisites'].replace('\n', ' ')] if c['prerequisites'] else [])
+        if needs and not tag:
+            out.append(f'      needs: {"; ".join(needs)}')
         out.append(f'      {c["url"]}')
 
     for c in found['included']:

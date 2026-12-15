@@ -40,13 +40,12 @@ def find_combos(commanders, cards):
 
 
 def _two_card(c):
-    """Spellbook's `definitelyTwoCard` leaves out pairs that need anything else on the table (Dualcaster Mage +
-    Twinflame wants a creature) and calls those `arguablyTwoCard`, along with three-card combos that include the
-    commander. Count the arguable ones that list two cards and nothing more. `relevant` drops loops that need a
-    payoff to win."""
+    """Two cards and nothing more. Spellbook's own flags also cover longer combos (a third piece that is the
+    commander or a tutor), so they only decide which pairs count: the definite ones, and the arguable ones
+    (Dualcaster Mage + Twinflame) that are `relevant`, meaning they win without another payoff."""
     v = c['combo']
     pair = len({u['card']['name'] for u in v['uses']}) <= 2 and not v['requires']
-    return c['definitelyTwoCard'] or (c['arguablyTwoCard'] and c['relevant'] and pair)
+    return pair and (c['definitelyTwoCard'] or (c['arguablyTwoCard'] and c['relevant']))
 
 
 def estimate_bracket(commanders, cards):

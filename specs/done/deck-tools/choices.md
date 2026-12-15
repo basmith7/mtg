@@ -46,7 +46,7 @@ folded in here and deleted.
 
 ### Two-card combos for the bracket come from `/estimate-bracket`, infinite combos for the house rule from find-my-combos — confidence: medium
 - **Scenario:** Thassa's Oracle + Demonic Consultation wins the game without anything "infinite", so
-  the official bracket uses Spellbook's `definitelyTwoCard` flag. The house `!!` line still fires only
+  the official bracket uses Spellbook's `definitelyTwoCard` flag (since 2026-12-14, `spellbook._two_card`). The house `!!` line still fires only
   on fast *infinite* combos (its text unchanged), because that's what RULES.md bans.
 - **Reach:** a fast non-infinite two-card win shows as Official B4 but not as a house failure. That
   matches RULES.md today; tighten RULES.md if Brian wants it to be a failure.

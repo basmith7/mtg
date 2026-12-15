@@ -193,9 +193,9 @@ Public, no auth. OpenAPI schema (Swagger) at `/schema/`; client is `mtg/spellboo
   (small int), `lock`, `massLandDenial`, `extraTurn`, `skipTurns`, `relevant`). Its tag is not a WotC
   bracket: 4 Game Changers → `R`, Winter Orb alone → `R`, Time Warp alone → `C`; Thassa's Oracle +
   Demonic Consultation is `definitelyTwoCard` though it produces "Win the game", not an "Infinite …"
-  feature. `definitelyTwoCard` is false for pairs that need a creature or an attack (Dualcaster Mage +
-  Twinflame, Aggravated Assault + Savage Ventmaw); those are `arguablyTwoCard`, as are three-card combos with
-  the commander (probed 2026-12-15). Trimmed reply: `tests/fixtures/spellbook_estimate_thoracle.json`.
+  feature. `definitelyTwoCard` misses well-known pairs (Dualcaster Mage + Twinflame, Aggravated Assault +
+  Savage Ventmaw are only `arguablyTwoCard`) and is true for some three-card combos with the commander
+  (Aminatou + Spark Double + Oath of Teferi); probed 2026-12-15. Trimmed reply: `tests/fixtures/spellbook_estimate_thoracle.json`.
 ## EDHREC — `https://json.edhrec.com/pages`
 
 No auth, no documentation; these are the JSON files the edhrec.com site loads (found 2026-10-09).
