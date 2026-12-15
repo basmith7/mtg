@@ -108,19 +108,22 @@ and leave the deck alone unless they pick a change.
 1. **Pull it fresh**, then read the player's play log for this deck. If today is past a WotC check-in date in
    RULES.md's bracket section, read that update first and bring RULES.md and `mtg/brackets.py` up to date.
 2. **Run** `check_commander.py`, `table_feel.py` and `deck_stats.py` on it.
-3. **Judge the bracket.** The official line is strict: it counts every flagged card and combo. Read the oracle
-   text behind each reason and decide whether it holds at a real table. Two that often don't: a land-denial
-   flag on a card that rarely touches lands (Tainted Aether, Liliana of the Veil's ultimate), and a "two-card"
-   combo that lists three cards. Then compare the deck's speed with RULES.md's turns column, since a list can
-   play above its card limits.
+3. **Judge the bracket.** The script counts flags; you decide what holds at a real table, in both directions.
+   If Spellbook was unavailable, rerun before judging.
+   - *Too high:* read the oracle text behind each official reason. Land-denial flags land on cards that rarely
+     touch lands (Tainted Aether), and some "two-card" combos list three cards or need a third piece to work.
+   - *Too low:* read the included-combos list for two-card loops the official line left out, and look for
+     recursion around a lone extra-turn card.
+   - *Speed:* estimate the turn it wins from the goldfish sim, curve and play log, and compare it with RULES.md's
+     turns column. Say when it's clearly faster or slower than its bracket, and that it's an estimate.
 4. **Report**, in this order:
    - The bracket to announce, and why. If you overruled the script, say what it printed.
-   - The fewest cuts that would drop it a bracket, by card name.
+   - The fewest cuts that would drop it one bracket from your verdict, by card name.
    - Anything that stops it being played: not 100 cards, a banned or off-colour card.
-   - House-rule breaks, and anything the play log says flopped and is still in the list.
-   - One Rule 0 sentence to say to the table, matching the bracket you settled on.
+   - House-rule breaks that survive step 3, and anything the play log says flopped and is still in the list.
+   - One Rule 0 sentence for the table. Write your own if you overruled anything: the script's repeats its flags.
 
-A review is done when every reason on the bracket line is either upheld or overruled by name.
+The review is done when every official reason and every included combo is upheld or overruled by name.
 
 ## After games
 When the player says how a game went, add an entry to the play log in `players/<player>.md` and update

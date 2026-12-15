@@ -16,8 +16,8 @@ value 6 or less, or Spellbook rates it Ruthless or Banned; a fast infinite combo
 
 The bracket line shows the official WotC bracket, Spellbook's own tag (information only) and the house
 verdict (RULES.md: Game Changers, no mass land denial, no extra-turn chains, no fast infinite combo).
-Official Bracket 4 alone is not a problem; a house failure is. Every card and combo in the official reasons
-is a pattern or Spellbook flag: read the card before repeating the bracket to anyone.
+Official Bracket 4 alone is not a problem; a house failure is. Its land-denial, extra-turn and
+combo reasons are text-pattern or Spellbook flags, so read the card before repeating the bracket to anyone.
 --pool "<query>" checks a challenge deck (scripts/discover.py --challenge): every card but basic lands
 must match the Scryfall query, e.g. --pool "atag:dragon f:commander".
 """

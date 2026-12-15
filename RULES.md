@@ -24,8 +24,8 @@ guideposts, so break them when the deck's plan calls for it and say why.
 ### The official brackets
 What other tables mean by a bracket, from WotC's
 [2026-12-14 update](https://magic.wizards.com/en/news/announcements/commander-brackets-beta-update-december-14-2026).
-"3.75" sits at the light end of the official Bracket 4. WotC's next check-ins are 2027-03-08, 06-21, 10-04
-and 12-13; when one changes the brackets, update this table and `mtg/brackets.py` together.
+Our "3.75" decks land in the official Bracket 3 or the light end of 4. WotC's next check-ins are 2027-03-08,
+06-21, 10-04 and 12-13; when one changes the brackets, update this table and `mtg/brackets.py` together.
 
 | Bracket | Turns before losing | Game Changers | Two-card combos | More than one extra turn | Mass land denial |
 |---|---|---|---|---|---|
@@ -39,8 +39,9 @@ and 12-13; when one changes the brackets, update this table and `mtg/brackets.py
   Cradle, Mox Amber and so on; the full list is `FAST_MANA` in `mtg/brackets.py`). One of them makes a deck
   Bracket 4. Sol Ring isn't on the list.
 - **Mass land denial** includes Blood Moon and Winter Orb, not only Armageddon.
-- **Combos and extra turns go by intent:** what you built the deck to do, not what happens by accident or with
-  an opponent's cards.
+- **Combos and extra turns go by intent:** what you built the deck to do, not what happens with an opponent's
+  cards. A two-card combo you find in your own Bracket 1–3 deck comes out. One extra-turn card is fine, unless
+  the deck can recur it.
 - The limits describe the average deck. One that plays faster or slower than its bracket says so before the game.
 
 ## Cards
@@ -103,7 +104,7 @@ win on turn 2 or 3". **The primer's combo claims must come from this output**: n
 that is infinite or wins the game, say what it needs, and don't claim combos the checker didn't list.
 `--near` shows combos one card away (for suggestions, or to avoid leaving one half-built).
 Its bracket line shows the official WotC bracket next to the house verdict. `Official B4 · House 3.75 ✓` is a
-normal result for these decks: a fourth Game Changer, one fast-mana card or a late two-card combo is enough.
+normal result for these decks: a fourth Game Changer or a late two-card combo is enough.
 `deck_stats.py` flags LOW/HIGH role counts against generic targets; judge them against the deck's plan.
 Also look at the land count (usually 35–37, fewer with heavy ramp) and the curve.
 

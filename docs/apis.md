@@ -31,8 +31,8 @@ checked 2026-10-24): **2/s** on `/cards/search`, `/cards/named`, `/cards/random`
   Paginated: follow `next_page` until absent. `order=edhrec&dir=asc` is most-played first; `dir=desc`
   starts with unranked playtest and joke cards (`Cursed Firebreathing Yogurt`) even under `f:commander`,
   so add `not:funny`. `-is:gamechanger` drops Game Changers (seen 2026-10-24).
-- `GET /cards/named?exact=<name>` — one card. `fuzzy=` also works. It can lag a ban announcement: on 2026-12-15
-  it still had Griselbrand banned and not a Game Changer, while search and collection had both changes.
+- `GET /cards/named?exact=<name>` — one card. `fuzzy=` also works. It lags ban and Game
+  Changer updates by at least a day (seen 2026-12-15); search and collection were current.
 - Useful card fields: `name`, `mana_cost`, `type_line`, `oracle_text` (or `card_faces[].oracle_text` for
   split/DFC cards), `color_identity`, `rarity`, `legalities`, `prices.usd`, `id` (Scryfall UUID).
 - `POST /cards/collection` (75 names a request) accepts a double-faced card's front-face name, and
@@ -193,7 +193,9 @@ Public, no auth. OpenAPI schema (Swagger) at `/schema/`; client is `mtg/spellboo
   (small int), `lock`, `massLandDenial`, `extraTurn`, `skipTurns`, `relevant`). Its tag is not a WotC
   bracket: 4 Game Changers → `R`, Winter Orb alone → `R`, Time Warp alone → `C`; Thassa's Oracle +
   Demonic Consultation is `definitelyTwoCard` though it produces "Win the game", not an "Infinite …"
-  feature. Trimmed reply: `tests/fixtures/spellbook_estimate_thoracle.json`.
+  feature. `definitelyTwoCard` is false for pairs that need a creature or an attack (Dualcaster Mage +
+  Twinflame, Aggravated Assault + Savage Ventmaw); those are `arguablyTwoCard`, as are three-card combos with
+  the commander (probed 2026-12-15). Trimmed reply: `tests/fixtures/spellbook_estimate_thoracle.json`.
 ## EDHREC — `https://json.edhrec.com/pages`
 
 No auth, no documentation; these are the JSON files the edhrec.com site loads (found 2026-10-09).

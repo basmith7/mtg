@@ -54,11 +54,6 @@ class OfficialTest(unittest.TestCase):
             self.assertEqual(brackets.official([], NONE, [two_card(fast)]), (4, ['two-card combo: A + B']))
         self.assertEqual(brackets.official([], NONE, [{**two_card(True), 'two_card': False}])[0], 2)
 
-    def test_a_longer_combo_counted_as_two_card_says_how_many_cards(self):
-        combo = {'cards': ['Commander', 'A', 'B'], 'two_card': True}
-        self.assertEqual(brackets.official([], NONE, [combo])[1],
-                         ['two-card combo (3 cards with the commander or tutor): Commander + A + B'])
-
     def test_one_extra_turn_card_is_fine_two_are_bracket_4(self):
         self.assertEqual(brackets.official([], {**NONE, 'extra-turn': ['Time Warp']}, [])[0], 2)
         self.assertEqual(brackets.official([], {**NONE, 'extra-turn': ['Time Warp', 'Time Stretch']}, [])[0], 4)
@@ -104,12 +99,12 @@ class PitchTest(unittest.TestCase):
     def test_names_the_main_themes_and_what_is_absent(self):
         p = brackets.pitch((4, ['4 Game Changers']), (True, []), table(goad=6, theft=3), NO_SALT, 0.41)
         self.assertEqual(p, 'Goad and theft deck, B4 on paper (4 Game Changers) '
-                            'but no stax, land wipes, extra-turn chains or two-card combos.')
+                            'but no stax, land denial, extra-turn chains or two-card combos.')
 
     def test_says_what_is_present_and_the_saltiest_card(self):
         salt = {'avg': 1.0, 'top': [('Armageddon', 2.6)], 'over2': ['Armageddon']}
         p = brackets.pitch((4, ['mass land denial: mld 0']), (False, ['x']), table(mld=1), salt, 0.1)
-        self.assertIn('with land wipes', p)
+        self.assertIn('with land denial', p)
         self.assertIn('Armageddon', p)
 
     def test_says_when_the_deck_has_a_two_card_combo(self):
@@ -117,8 +112,7 @@ class PitchTest(unittest.TestCase):
         self.assertIn('with two-card combos', brackets.pitch(official, (True, []), table(), NO_SALT, 0.1))
 
     def test_never_names_a_tool(self):
-        official = brackets.official([], NONE, [{'cards': ['Commander', 'A', 'B'], 'two_card': True}])
-        p = brackets.pitch(official, (True, []), table(), NO_SALT, 0.1)
+        p = brackets.pitch(brackets.official([], NONE, [two_card(True)]), (True, []), table(), NO_SALT, 0.1)
         for word in ('Spellbook', 'EDHREC', 'Scryfall', 'script', 'check', '.py', 'Archidekt'):
             self.assertNotIn(word, p)
 

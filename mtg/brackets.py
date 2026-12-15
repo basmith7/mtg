@@ -66,35 +66,26 @@ def _cards(c):
 
 
 def _mld(flags):
-    return 'mass land denial: ' + ', '.join(flags['mld'])
+    return ['mass land denial: ' + ', '.join(flags['mld'])] if flags['mld'] else []
 
 
 def _extra_turns(flags):
-    return 'extra-turn chain: ' + ', '.join(flags['extra-turn'])
-
-
-def _two(c):
-    """Spellbook also counts some longer combos as two-card, because one piece is the commander or tutors up
-    the rest; those say how many cards they list."""
-    n = len(set(c['cards']))
-    return 'two-card combo' + (f' ({n} cards with the commander or tutor)' if n > 2 else '')
+    cards = flags['extra-turn']
+    return [f'{len(cards)} extra-turn cards: ' + ', '.join(cards)] if len(cards) > 1 else []
 
 
 def official(gcs, flags, combos):
     """(bracket, [reasons]). gcs: Game Changer names; flags: from flags(); combos: dicts with 'cards' and
-    'two_card' (spellbook.estimate_bracket combos). From Bracket 4 up, every reason the deck is above
-    Bracket 3 is listed, highest bracket first."""
+    'two_card' (spellbook.estimate_bracket combos; some two-card ones list a third card, the commander or a
+    tutor). From Bracket 4 up, every reason the deck is above Bracket 3 is listed, highest bracket first."""
     n, fast = len(gcs), [g for g in gcs if g in FAST_MANA]
-    found = []  # (bracket, reason)
-    if flags['mld']:
-        found.append((5, _mld(flags)))
+    found = [(5, why) for why in _mld(flags)]  # (bracket, reason)
     if gcs:
         found.append((5 if n > B4_MAX_GC else 4 if n > B3_MAX_GC else 3, f'{n} Game Changer{"s" * (n > 1)}'))
     if fast:
         found.append((5 if len(fast) > B4_MAX_FAST_MANA else 4, 'fast mana: ' + ', '.join(fast)))
-    if len(flags['extra-turn']) > 1:
-        found.append((4, _extra_turns(flags)))
-    found += [(4, f'{_two(c)}: {_cards(c)}') for c in combos if c['two_card']]
+    found += [(4, why) for why in _extra_turns(flags)]
+    found += [(4, f'two-card combo: {_cards(c)}') for c in combos if c['two_card']]
     if not found:
         return 2, ['no Game Changers or two-card combos']
     bracket = max(b for b, _ in found)
@@ -105,8 +96,7 @@ def house(gcs, flags, combos, max_gc):
     """(ok, [reasons]) against RULES.md. combos: dicts with 'cards', 'fast', 'infinite' and 'url'
     (find_combos' included combos, annotated)."""
     out = [f'{len(gcs)} Game Changers (max {max_gc})'] if len(gcs) > max_gc else []
-    out += [_mld(flags)] if flags['mld'] else []
-    out += [_extra_turns(flags)] if len(flags['extra-turn']) > 1 else []
+    out += _mld(flags) + _extra_turns(flags)
     out += [f'fast infinite combo: {_cards(c)} ({c["url"]})' for c in combos if c['fast'] and c['infinite']]
     return not out, out
 
@@ -126,13 +116,13 @@ THEME_MIN = 3  # cards with a tag before it names the deck
 
 def pitch(official, house, flags, salt_summary, share):
     """One plain Rule 0 sentence for the other players, e.g. 'Goad and theft deck, B4 on paper
-    (4 Game Changers) but no stax, land wipes or two-card combos.' Never names a tool."""
+    (4 Game Changers) but no stax, land denial or two-card combos.' Never names a tool."""
     themes = sorted((t for t in THEMES if len(flags[t]) >= THEME_MIN), key=lambda t: -len(flags[t]))[:2]
     what = (' and '.join(THEMES[t] for t in themes).capitalize() + ' deck' if themes
             else 'Interactive deck' if share >= 0.25 else 'Mostly self-focused deck')
     n, why = official
     two = any(r.startswith('two-card') for r in why)
-    present = {'stax': bool(flags['stax']), 'land wipes': bool(flags['mld']),
+    present = {'stax': bool(flags['stax']), 'land denial': bool(flags['mld']),
                'extra-turn chains': len(flags['extra-turn']) > 1, 'two-card combos': two}
     absent = [k for k, v in present.items() if not v]
     has = [k for k, v in present.items() if v]
