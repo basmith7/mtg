@@ -31,7 +31,8 @@ checked 2026-10-24): **2/s** on `/cards/search`, `/cards/named`, `/cards/random`
   Paginated: follow `next_page` until absent. `order=edhrec&dir=asc` is most-played first; `dir=desc`
   starts with unranked playtest and joke cards (`Cursed Firebreathing Yogurt`) even under `f:commander`,
   so add `not:funny`. `-is:gamechanger` drops Game Changers (seen 2026-10-24).
-- `GET /cards/named?exact=<name>` — one card. `fuzzy=` also works.
+- `GET /cards/named?exact=<name>` — one card. `fuzzy=` also works. It can lag a ban announcement: on 2026-12-15
+  it still had Griselbrand banned and not a Game Changer, while search and collection had both changes.
 - Useful card fields: `name`, `mana_cost`, `type_line`, `oracle_text` (or `card_faces[].oracle_text` for
   split/DFC cards), `color_identity`, `rarity`, `legalities`, `prices.usd`, `id` (Scryfall UUID).
 - `POST /cards/collection` (75 names a request) accepts a double-faced card's front-face name, and

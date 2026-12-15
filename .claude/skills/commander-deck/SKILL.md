@@ -1,6 +1,6 @@
 ---
 name: commander-deck
-description: Use when the player wants a Magic deck built, tuned, imported or put on Archidekt — "build a <commander> deck", "find me a commander", "something weird", "challenge deck", "improve this deck", "add this deck (link) to Archidekt", "write a primer", or when they say how a game with one of their decks went.
+description: Use when the player wants a Magic deck built, tuned, imported or put on Archidekt — "build a <commander> deck", "find me a commander", "something weird", "challenge deck", "improve this deck", "add this deck (link) to Archidekt", "write a primer", when they're about to play a deck and want it reviewed ("I'm playing <deck> tonight", "what bracket is this?"), or when they say how a game with one of their decks went.
 ---
 
 # Commander deck workflow
@@ -49,7 +49,7 @@ flavour word or year) and the Scryfall query for its pool. Build from that query
    fix them or justify them (the rule is moderation). Fun late combos are fine; fast infinite combos
    (pieces totalling 6 MV or less, or rated Ruthless/Banned by Spellbook) are not. `--near` shows
    combos one card away, for suggestions or to avoid half-building one.
-   Its bracket line (official, Spellbook, house) answers the pregame "what bracket is it?".
+   Its bracket line shows the official, Spellbook and house verdicts; *Before a game* says how to read it.
 4. **Check how it feels to the table.** `scripts/table_feel.py <file>` shows salt, how much of the deck
    touches other players, stax / theft / goad counts and a Rule 0 pitch; `scripts/originality.py <file>`
    shows how much of it is the same 99 every deck runs, overlap with the player's other decks, synergy
@@ -100,6 +100,27 @@ confirm first).
 The deck is done when it's on Archidekt; deck files aren't committed. Report the Archidekt link, the
 swaps and why, checker output, Game Changers used, and anything unverified. Changes to `RULES.md`, a
 profile in `players/` or the tools go on a branch with a PR.
+
+## Before a game
+The player names a deck they're about to play and wants to know where it stands. This is a review: report,
+and leave the deck alone unless they pick a change.
+
+1. **Pull it fresh**, then read the player's play log for this deck. If today is past a WotC check-in date in
+   RULES.md's bracket section, read that update first and bring RULES.md and `mtg/brackets.py` up to date.
+2. **Run** `check_commander.py`, `table_feel.py` and `deck_stats.py` on it.
+3. **Judge the bracket.** The official line is strict: it counts every flagged card and combo. Read the oracle
+   text behind each reason and decide whether it holds at a real table. Two that often don't: a land-denial
+   flag on a card that rarely touches lands (Tainted Aether, Liliana of the Veil's ultimate), and a "two-card"
+   combo that lists three cards. Then compare the deck's speed with RULES.md's turns column, since a list can
+   play above its card limits.
+4. **Report**, in this order:
+   - The bracket to announce, and why. If you overruled the script, say what it printed.
+   - The fewest cuts that would drop it a bracket, by card name.
+   - Anything that stops it being played: not 100 cards, a banned or off-colour card.
+   - House-rule breaks, and anything the play log says flopped and is still in the list.
+   - One Rule 0 sentence to say to the table, matching the bracket you settled on.
+
+A review is done when every reason on the bracket line is either upheld or overruled by name.
 
 ## After games
 When the player says how a game went, add an entry to the play log in `players/<player>.md` and update

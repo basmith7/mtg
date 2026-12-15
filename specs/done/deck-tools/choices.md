@@ -41,6 +41,8 @@ folded in here and deleted.
   (pieces total 6 mana or less, or Spellbook rates the combo Ruthless/Banned), since WotC's newest
   wording is "expect at least six turns" and Spellbook's `speed` field is undocumented.
 - **Gap:** WotC's criteria are prose; the counting rules are ours.
+- **Superseded 2026-12-14:** WotC redrew the brackets, so `brackets.official` now returns B2–B5 and any
+  two-card combo is B4. The current limits are in RULES.md.
 
 ### Two-card combos for the bracket come from `/estimate-bracket`, infinite combos for the house rule from find-my-combos — confidence: medium
 - **Scenario:** Thassa's Oracle + Demonic Consultation wins the game without anything "infinite", so

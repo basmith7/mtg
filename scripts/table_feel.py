@@ -30,13 +30,11 @@ def feel(path, max_gc):
     classified = {n: patterns.classify(data[n]) for n in spells}
     est = spellbook.estimate_bracket(cmdrs, list(cards))
     fl = brackets.flags(classified, est and est['cards'])
-    mv = brackets.mana_value(data)
     gcs = [n for n in cards if data.get(n, {}).get('game_changer')]
-    official = brackets.official(gcs, fl,
-                                 [{**c, 'fast': brackets.is_fast(c, mv)} for c in est['combos']] if est else [])
+    official = brackets.official(gcs, fl, est['combos'] if est else [])
     if not est:
         official[1].append('combos not checked')
-    house = brackets.house(gcs, fl, [], max_gc)  # fast combos already show in the official reasons
+    house = brackets.house(gcs, fl, [], max_gc)  # two-card combos already show in the official reasons
     salt = scores.salt_summary(spells, edhrec.salt(spells))
     share = scores.table_share(classified)
 
