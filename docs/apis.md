@@ -116,7 +116,10 @@ item `ARCHIDEKT_OP_ITEM`, which prompts.
 - **Extra boards (cards beside the deck, not counted):** `POST /api/decks/createCategory/` `{"deck": <deck id>, "name",
   "isPremier": false, "includedInDeck": false, "includedInPrice": false}`, then add cards with that category name.
   The built-in Sideboard is one category; this makes as many named ones as you want (found in the `_app` bundle,
-  used 2026-12-28). `sync` leaves such cards alone. `PATCH /api/decks/category/{id}/` edits a category (not used yet).
+  used 2026-12-28). `sync` leaves such cards alone.
+  `PATCH /api/decks/category/{id}/` edits a category: send `name`, `isPremier`, `includedInDeck` and `includedInPrice`.
+  A Sideboard created by adding cards to it comes back with `includedInDeck: true`, so set it to false with this call
+  (verified 2026-12-28); the category ids are in the deck JSON's `categories`.
 - **Rename / description / primer:** `PATCH /api/decks/{id}/update/` with `{"name"}` or
   `{"description": <Quill delta JSON string>, "hasPrimer": true}`. The update endpoint **ignores**
   `parentFolder`. Primers written on the site use more of Quill than `mtg/quill.py`'s markdown holds
