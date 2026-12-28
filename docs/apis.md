@@ -113,6 +113,10 @@ item `ARCHIDEKT_OP_ITEM`, which prompts.
   the web UI sends `modify` for any existing entry and `add` for new ones) with `deckRelationId`, `cardid`, and
   the new `categories` and `modifications.quantity`. Verified 2026-10-09; no remove + re-add needed.
   Add, modify and remove can share a request, but the client sends them as separate calls.
+- **Extra boards (cards beside the deck, not counted):** `POST /api/decks/createCategory/` `{"deck": <deck id>, "name",
+  "isPremier": false, "includedInDeck": false, "includedInPrice": false}`, then add cards with that category name.
+  The built-in Sideboard is one category; this makes as many named ones as you want (found in the `_app` bundle,
+  used 2026-12-28). `sync` leaves such cards alone. `PATCH /api/decks/category/{id}/` edits a category (not used yet).
 - **Rename / description / primer:** `PATCH /api/decks/{id}/update/` with `{"name"}` or
   `{"description": <Quill delta JSON string>, "hasPrimer": true}`. The update endpoint **ignores**
   `parentFolder`. Primers written on the site use more of Quill than `mtg/quill.py`'s markdown holds

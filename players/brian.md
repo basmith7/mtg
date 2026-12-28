@@ -11,6 +11,8 @@ second.** The play log below records how the decks actually play; it beats this 
   card is available. Paper decks are rare; agree rules for those one at a time (Archidekt folder "Paper").
 - **Universes Beyond:** avoid; ask first if a deck really needs one. The Wise Mothman deck is approved for
   UB cards, especially Fallout rad-counter cards.
+- **Infinite combos:** wants the option, but slow and earned, never around turn four, and still wants a real
+  chance to win (said while building Najeela, 2026-12-28).
 - Archidekt folders: "Commander" holds the decks Brian plays, "Lists & Ideas" other people's lists and ideas,
   "Archive" retired decks.
 
