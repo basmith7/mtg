@@ -17,6 +17,10 @@ second.** The play log below records how the decks actually play; it beats this 
   Entertainment, Wheel of Fate), said while building Yidris, 2026-12-30.
 - Archidekt folders: "Commander" holds the decks Brian plays, "Lists & Ideas" other people's lists and ideas,
   "Archive" retired decks.
+- **Paper:** owns the four Final Fantasy and four Forgotten Realms Commander precons. Since 2026-12-30 the Archidekt collection
+  is the catalog of real cards, and each entry has one tag for where the card is: `Precon:`, `Deck:`, `Cube:`, `Jump:` or
+  `Loose:`. Check the tag before calling a card free for a swap.
+- **8 Rack:** remind Brian to add Monument to Endurance when that deck or a card order comes up (asked 2026-12-29).
 
 ## What Brian enjoys (distilled)
 Keep this short and update it as entries pile up. Each line should point back to the games behind it.
