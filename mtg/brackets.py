@@ -2,7 +2,7 @@
 
     from mtg import brackets
     brackets.is_fast(combo, mv)              # combo: a spellbook combo dict; mv: card name -> mana value or None
-    fl = brackets.flags(classified, sb_cards) # {'mld': [names], 'extra-turn': [names], 'goad': ...}
+    fl = brackets.flags(classified, estimate) # {'mld': [names], 'extra-turn': [names], 'goad': ...}
     brackets.official(gcs, fl, combos)       # (2..5, [reasons])
     brackets.house(gcs, fl, combos, max_gc)  # (ok, [reasons])
     brackets.line(official, spellbook, house)
@@ -31,10 +31,10 @@ def total_mv(combo, mv):
 
 
 def is_fast(combo, mv):
-    """FAST: pieces total FAST_MV or less, or Spellbook rates it Ruthless or Banned. An unknown mana value
-    counts as fast, so it gets looked at."""
+    """FAST: pieces total FAST_MV or less, or it is `quick` (spellbook._quick: a two-card win for little mana, or
+    infinite turns). An unknown mana value counts as fast, so it gets looked at."""
     t = total_mv(combo, mv)
-    return t is None or t <= FAST_MV or combo['bracket'] in ('Ruthless', 'Banned')
+    return t is None or t <= FAST_MV or combo['quick']
 
 
 def mana_value(data):
@@ -45,19 +45,18 @@ def mana_value(data):
     return mv
 
 
-def flags(classified, spellbook_cards=None):
+def flags(classified, estimate=None):
     """{tag: [names]} for every patterns tag. classified: {name: patterns.classify(card)}.
-    spellbook_cards: estimate_bracket's 'cards' (or None); a card Spellbook lists takes its `mld` and
-    `extra-turn` from there."""
-    sb = {c['name']: c for c in spellbook_cards or []}
+    estimate: spellbook.estimate_bracket's dict (or None). Its `mld` list replaces the patterns', and so does
+    its `extra_turns` list unless it is empty: Spellbook doesn't name a lone extra-turn card."""
     out = {t: [] for t in patterns.PATTERNS}
     for name, tags in classified.items():
-        c = sb.get(name)
-        if c:
-            tags = (tags - {'mld', 'extra-turn'}) | {
-                t for t, on in (('mld', c['mass_land_denial']), ('extra-turn', c['extra_turn'])) if on}
         for t in tags:
             out[t].append(name)
+    if estimate:
+        out['mld'] = [n for n in classified if n in estimate['mld']]
+        if estimate['extra_turns']:
+            out['extra-turn'] = [n for n in classified if n in estimate['extra_turns']]
     return out
 
 
@@ -76,7 +75,7 @@ def _extra_turns(flags):
 
 def official(gcs, flags, combos):
     """(bracket, [reasons]). gcs: Game Changer names; flags: from flags(); combos: dicts with 'cards' and
-    'two_card' (spellbook.estimate_bracket combos). From Bracket 4 up, every reason the deck is above
+    'two_card' (spellbook.find_combos' included combos). From Bracket 4 up, every reason the deck is above
     Bracket 3 is listed, highest bracket first."""
     n, fast = len(gcs), [g for g in gcs if g in FAST_MANA]
     found = [(5, why) for why in _mld(flags)]  # (bracket, reason)
@@ -102,10 +101,12 @@ def house(gcs, flags, combos, max_gc):
 
 
 def line(official, spellbook, house):
-    """'bracket: Official B4 (4 Game Changers) · Spellbook R (Ruthless) · House 3.75 ✓'.
+    """'bracket: Official B4 (4 Game Changers) · Spellbook B4 · House 3.75 ✓'.
     spellbook: estimate_bracket's dict, or a short string such as 'unavailable'."""
     n, why = official
-    sb = f'{spellbook["tag"]} ({spellbook["name"]})' if isinstance(spellbook, dict) else spellbook
+    sb = spellbook
+    if isinstance(spellbook, dict):
+        sb = f'B{spellbook["bracket"]}' if spellbook['bracket'] else 'no bracket (banned card)'
     return f'bracket: Official B{n} ({"; ".join(why)}) · Spellbook {sb} · House 3.75 {"✓" if house[0] else "✗"}'
 
 

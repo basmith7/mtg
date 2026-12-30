@@ -13,6 +13,8 @@ second.** The play log below records how the decks actually play; it beats this 
   UB cards, especially Fallout rad-counter cards.
 - **Infinite combos:** wants the option, but slow and earned, never around turn four, and still wants a real
   chance to win (said while building Najeela, 2026-12-28).
+- **Chaos:** loves "pure chaos" cards that scramble the whole table (Thieves' Auction, Hive Mind, Cruel
+  Entertainment, Wheel of Fate), said while building Yidris, 2026-12-30.
 - Archidekt folders: "Commander" holds the decks Brian plays, "Lists & Ideas" other people's lists and ideas,
   "Archive" retired decks.
 

@@ -1,0 +1,153 @@
+{
+ "bracket": 5,
+ "verdicts": [
+  {
+   "bracket": 1,
+   "verdict": "not_allowed"
+  },
+  {
+   "bracket": 2,
+   "verdict": "not_allowed"
+  },
+  {
+   "bracket": 3,
+   "verdict": "not_allowed"
+  },
+  {
+   "bracket": 4,
+   "verdict": "not_allowed"
+  },
+  {
+   "bracket": 5,
+   "verdict": "allowed"
+  }
+ ],
+ "reasons": [
+  {
+   "rule": "contextual_two_card_combo",
+   "notAllowed": [],
+   "judgementCall": [
+    1,
+    2,
+    3
+   ],
+   "cards": [],
+   "variants": [
+    "147-1235",
+    "1558-5146"
+   ]
+  },
+  {
+   "rule": "contextual_win_from_hand",
+   "notAllowed": [],
+   "judgementCall": [
+    1,
+    2,
+    3
+   ],
+   "cards": [],
+   "variants": [
+    "147-1235"
+   ]
+  },
+  {
+   "rule": "extra_turn_cards",
+   "notAllowed": [
+    1,
+    2,
+    3
+   ],
+   "judgementCall": [],
+   "cards": [
+    "Time Warp",
+    "Temporal Manipulation",
+    "Time Sieve"
+   ],
+   "variants": []
+  },
+  {
+   "rule": "infinite_extra_turns",
+   "notAllowed": [
+    1,
+    2,
+    3
+   ],
+   "judgementCall": [],
+   "cards": [],
+   "variants": [
+    "1558-5146"
+   ]
+  },
+  {
+   "rule": "lock",
+   "notAllowed": [
+    1,
+    2
+   ],
+   "judgementCall": [
+    3
+   ],
+   "cards": [],
+   "variants": [
+    "1558-5146"
+   ]
+  },
+  {
+   "rule": "many_game_changers",
+   "notAllowed": [
+    1,
+    2,
+    3
+   ],
+   "judgementCall": [],
+   "cards": [
+    "Thassa's Oracle",
+    "Demonic Consultation",
+    "Rhystic Study",
+    "Natural Order"
+   ],
+   "variants": []
+  },
+  {
+   "rule": "mass_land_denial",
+   "notAllowed": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "judgementCall": [],
+   "cards": [
+    "Armageddon"
+   ],
+   "variants": []
+  },
+  {
+   "rule": "two_card_combo",
+   "notAllowed": [
+    1,
+    2,
+    3
+   ],
+   "judgementCall": [],
+   "cards": [],
+   "variants": [
+    "618-1537",
+    "742-1295"
+   ]
+  },
+  {
+   "rule": "win_from_hand",
+   "notAllowed": [
+    1,
+    2,
+    3
+   ],
+   "judgementCall": [],
+   "cards": [],
+   "variants": [
+    "742-1295"
+   ]
+  }
+ ]
+}

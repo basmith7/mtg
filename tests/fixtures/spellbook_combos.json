@@ -1,0 +1,373 @@
+{
+ "results": {
+  "included": [
+   {
+    "id": "513-5034--46",
+    "bracket": 1,
+    "manaValueNeeded": 0,
+    "easyPrerequisites": "",
+    "notablePrerequisites": "",
+    "description": "Activate Sol Ring by tapping it, adding {C} {C}.\nCast the permanent that can be ",
+    "uses": [
+     {
+      "card": {
+       "name": "Hullbreaker Horror"
+      },
+      "quantity": 1,
+      "zoneLocations": [
+       "B"
+      ]
+     },
+     {
+      "card": {
+       "name": "Sol Ring"
+      },
+      "quantity": 1,
+      "zoneLocations": [
+       "B"
+      ]
+     }
+    ],
+    "requires": [
+     {
+      "template": {
+       "name": "Permanent Castable for {C}"
+      },
+      "quantity": 1
+     }
+    ],
+    "produces": [
+     {
+      "feature": {
+       "name": "Infinite colorless mana",
+       "status": "S"
+      }
+     },
+     {
+      "feature": {
+       "name": "Infinite storm count",
+       "status": "H"
+      }
+     }
+    ]
+   },
+   {
+    "id": "742-1295",
+    "bracket": 4,
+    "manaValueNeeded": 3,
+    "easyPrerequisites": "",
+    "notablePrerequisites": "",
+    "description": "Cast Demonic Consultation by paying {B}, naming Thassa's Oracle and thus exiling",
+    "uses": [
+     {
+      "card": {
+       "name": "Demonic Consultation"
+      },
+      "quantity": 1,
+      "zoneLocations": [
+       "H"
+      ]
+     },
+     {
+      "card": {
+       "name": "Thassa's Oracle"
+      },
+      "quantity": 1,
+      "zoneLocations": [
+       "H"
+      ]
+     }
+    ],
+    "requires": [],
+    "produces": [
+     {
+      "feature": {
+       "name": "Exile your library",
+       "status": "H"
+      }
+     },
+     {
+      "feature": {
+       "name": "Win the game",
+       "status": "S"
+      }
+     }
+    ]
+   },
+   {
+    "id": "147-1235",
+    "bracket": 1,
+    "manaValueNeeded": 5,
+    "easyPrerequisites": "",
+    "notablePrerequisites": "You control at least one creature.\nYou have enough mana to cast Twinflame",
+    "description": "Cast Twinflame by paying its mana cost, targeting a creature you control.\nHoldin",
+    "uses": [
+     {
+      "card": {
+       "name": "Dualcaster Mage"
+      },
+      "quantity": 1,
+      "zoneLocations": [
+       "H"
+      ]
+     },
+     {
+      "card": {
+       "name": "Twinflame"
+      },
+      "quantity": 1,
+      "zoneLocations": [
+       "H"
+      ]
+     }
+    ],
+    "requires": [],
+    "produces": [
+     {
+      "feature": {
+       "name": "Infinite creature LTB",
+       "status": "H"
+      }
+     },
+     {
+      "feature": {
+       "name": "Infinite creature ETB",
+       "status": "H"
+      }
+     },
+     {
+      "feature": {
+       "name": "Infinite creature tokens with haste",
+       "status": "S"
+      }
+     },
+     {
+      "feature": {
+       "name": "Infinite magecraft triggers",
+       "status": "H"
+      }
+     }
+    ]
+   },
+   {
+    "id": "618-1537",
+    "bracket": 4,
+    "manaValueNeeded": 0,
+    "easyPrerequisites": "",
+    "notablePrerequisites": "",
+    "description": "Activate Kiki-Jiki by tapping it, creating a token copy of Zealous Conscripts wi",
+    "uses": [
+     {
+      "card": {
+       "name": "Kiki-Jiki, Mirror Breaker"
+      },
+      "quantity": 1,
+      "zoneLocations": [
+       "B"
+      ]
+     },
+     {
+      "card": {
+       "name": "Zealous Conscripts"
+      },
+      "quantity": 1,
+      "zoneLocations": [
+       "B"
+      ]
+     }
+    ],
+    "requires": [],
+    "produces": [
+     {
+      "feature": {
+       "name": "Infinite creature tokens with haste",
+       "status": "S"
+      }
+     },
+     {
+      "feature": {
+       "name": "Infinite death triggers",
+       "status": "H"
+      }
+     },
+     {
+      "feature": {
+       "name": "Infinite creature ETB",
+       "status": "H"
+      }
+     },
+     {
+      "feature": {
+       "name": "Infinite creature LTB",
+       "status": "H"
+      }
+     },
+     {
+      "feature": {
+       "name": "Infinite creature sacrifice triggers",
+       "status": "H"
+      }
+     }
+    ]
+   },
+   {
+    "id": "67-2292-4681",
+    "bracket": 1,
+    "manaValueNeeded": 0,
+    "easyPrerequisites": "",
+    "notablePrerequisites": "",
+    "description": "Activate Viscera Seer by sacrificing Karmic Guide.\nActivate Viscera Seer by sacr",
+    "uses": [
+     {
+      "card": {
+       "name": "Karmic Guide"
+      },
+      "quantity": 1,
+      "zoneLocations": [
+       "B"
+      ]
+     },
+     {
+      "card": {
+       "name": "Reveillark"
+      },
+      "quantity": 1,
+      "zoneLocations": [
+       "B"
+      ]
+     },
+     {
+      "card": {
+       "name": "Viscera Seer"
+      },
+      "quantity": 1,
+      "zoneLocations": [
+       "B"
+      ]
+     }
+    ],
+    "requires": [],
+    "produces": [
+     {
+      "feature": {
+       "name": "Infinite death triggers",
+       "status": "H"
+      }
+     },
+     {
+      "feature": {
+       "name": "Infinite creature ETB",
+       "status": "H"
+      }
+     },
+     {
+      "feature": {
+       "name": "Infinite creature LTB",
+       "status": "H"
+      }
+     },
+     {
+      "feature": {
+       "name": "Infinite creature sacrifice triggers",
+       "status": "H"
+      }
+     },
+     {
+      "feature": {
+       "name": "Infinite scry 1",
+       "status": "H"
+      }
+     },
+     {
+      "feature": {
+       "name": "Infinite recursion of creature cards with power 2 or less",
+       "status": "H"
+      }
+     }
+    ]
+   },
+   {
+    "id": "1558-5146",
+    "bracket": 4,
+    "manaValueNeeded": 6,
+    "easyPrerequisites": "",
+    "notablePrerequisites": "Thopter Assembly is your only thopter.",
+    "description": "At the beginning of your upkeep, Thopter Assembly triggers, returning itself it ",
+    "uses": [
+     {
+      "card": {
+       "name": "Thopter Assembly"
+      },
+      "quantity": 1,
+      "zoneLocations": [
+       "B"
+      ]
+     },
+     {
+      "card": {
+       "name": "Time Sieve"
+      },
+      "quantity": 1,
+      "zoneLocations": [
+       "B"
+      ]
+     }
+    ],
+    "requires": [],
+    "produces": [
+     {
+      "feature": {
+       "name": "Infinite turns",
+       "status": "S"
+      }
+     },
+     {
+      "feature": {
+       "name": "Lock",
+       "status": "H"
+      }
+     }
+    ]
+   }
+  ],
+  "almostIncluded": [
+   {
+    "id": "1295-3093",
+    "bracket": 4,
+    "manaValueNeeded": 4,
+    "easyPrerequisites": "No two cards in library share a name.",
+    "notablePrerequisites": "",
+    "description": "Cast Tainted Pact by paying {1}{B}, exiling your library.\nCast Thassa's Oracle b",
+    "uses": [
+     {
+      "card": {
+       "name": "Tainted Pact"
+      },
+      "quantity": 1,
+      "zoneLocations": [
+       "H"
+      ]
+     },
+     {
+      "card": {
+       "name": "Thassa's Oracle"
+      },
+      "quantity": 1,
+      "zoneLocations": [
+       "H"
+      ]
+     }
+    ],
+    "requires": [],
+    "produces": [
+     {
+      "feature": {
+       "name": "Win the game",
+       "status": "S"
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

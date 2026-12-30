@@ -130,6 +130,21 @@ item `ARCHIDEKT_OP_ITEM`, which prompts.
 - **Tag a deck:** `POST /api/decks/tagRelations/` `{"deck", "tag": <tag id>, "position"}`.
 - Deleting (not used yet): `POST /api/decks/folders/deleteItems/`.
 
+### Collection tags and import (used 2026-12-30)
+One tag per physical deck or pile records where each card is. No client yet; these are raw calls.
+- **Create a tag:** `POST /api/collection/tags/` `{"tagname", "tagcolor": "#rrggbb"}` → `id`. Names are capped at
+  32 characters. `PATCH /api/collection/modifyTag/{id}/` (same fields) renames or recolours one.
+- **Edit entries:** `PATCH /api/collection/bulk/` `{"modifications": {"tags": [<tag id>], "quantity": 1},
+  "ids": [<entry id>, ...], "tagOption": "replace"}`, at most 25 ids a call; omitted fields are kept.
+- **CSV import:** `POST /api/collection/upload/v2/`, multipart: `file`, `fileType=csv`, `columns[0]=quantity`,
+  `columns[1]=uid`, `columns[2]=modifier`, `columns[3]=tags`, `chunk=1`, `chunkSize`, `ifFound=add`, `skip=true`,
+  `defaultGame=1`, `defaultLanguage=1`, `defaultCondition=1`, `skipAmbiguousImports=true`. 300 rows a call worked.
+  Each row became its own entry (the same printing under two tags stays separate) and returns its `id`. A tag that
+  doesn't exist yet is dropped with a "not found" error while the card still imports, so create tags first.
+- Entries carry tag ids in `tags`; every page of the collection lists the id-to-name map under `tags`.
+- Jumpstart decklists with Scryfall ids: MTGJSON `https://mtgjson.com/api/v5/decks/<Name>_<JMP|J22|J25>.json`
+  (names in `DeckList.json`); commander precons are there too.
+
 ### Descriptions and primers
 Descriptions are **Quill delta** JSON stored as a string: `{"ops": [{"insert": "text"}, ...]}`.
 - Bold: `{"insert": "x", "attributes": {"bold": true}}`.
@@ -171,7 +186,9 @@ nothing over the above.
 
 ## Commander Spellbook — `https://backend.commanderspellbook.com`
 
-Public, no auth. OpenAPI schema (Swagger) at `/schema/`; client is `mtg/spellbook.py`. Checked 2026-10-09.
+Public, no auth. OpenAPI schema (Swagger) at `/schema/`; client is `mtg/spellbook.py`. Checked 2026-12-30.
+The backend is open source (github.com/SpaceCowMedia/commander-spellbook-backend); the bracket rules are
+`estimate_bracket` in `backend/spellbook/models/variant.py`.
 
 - `POST /find-my-combos` with `{"commanders": [{"card": "Name"}], "main": [{"card": "Name", "quantity": 1}]}`
   (`text/plain` decklist bodies also work). Use exact card names; list the commander under `commanders` only.
@@ -181,25 +198,25 @@ Public, no auth. OpenAPI schema (Swagger) at `/schema/`; client is `mtg/spellboo
 - Each variant (combo) has: `id` (page is `https://commanderspellbook.com/combo/<id>/`), `uses[]`
   (`card.name`, `quantity`, `zoneLocations`, `mustBeCommander`), `requires[]` (non-card templates such as
   "a creature"), `produces[]` (`feature.name`, `feature.status`, e.g. "Infinite damage"),
-  `bracketTag`, `easyPrerequisites`, `notablePrerequisites`, `manaNeeded`, `manaValueNeeded`,
+  `bracket`, `easyPrerequisites`, `notablePrerequisites`, `manaNeeded`, `manaValueNeeded`,
   `description` (steps), `popularity`, `legalities`, `prices`.
 - `produces` includes helper features (`status` `H`, e.g. "Infinite creature ETB") alongside the headline
-  ones (`S` standalone); the client shows non-helper results. Feature names beginning "Infinite" are how
+  ones (`S` standalone, `C` contextual: useful only with another card); the client shows non-helper results. Feature names beginning "Infinite" are how
   `check_commander.py` spots infinite combos.
-- `bracketTag`: C Core, E Exhibition, O Oddball, P Powerful, S Spicy, R Ruthless, B Banned (Spellbook's
-  own tiers, not the same as the house "B3.75"). No mana values come back; the checker gets them from Scryfall.
+- `bracket`: the lowest WotC bracket (1-5) that allows the combo or leaves it to a judgement call, `null` when none
+  does. A pair with notable prerequisites is a judgement call, so Dualcaster Mage + Twinflame says 1. Until
+  2026-12-22 this was `bracketTag`, a letter (E C O P S R B). No mana values come back; the checker gets them
+  from Scryfall.
 - Combo names in `uses` are sometimes a face name only; `uses` can also list a combo's commander.
 - Cheap to call (one request per deck, ~1 s); no rate limit hit so far.
-- `POST /estimate-bracket`, same body as `/find-my-combos` (probed 2026-10-24; client
-  `spellbook.estimate_bracket`). Returns `bracketTag` (the deck's tag on the scale above), `cards[]`
-  (only cards it flags: `card.name`, `gameChanger`, `massLandDenial`, `extraTurn`, `banned`) and
-  `combos[]` (`combo` is a full variant; beside it `definitelyTwoCard`, `arguablyTwoCard`, `speed`
-  (small int), `lock`, `massLandDenial`, `extraTurn`, `skipTurns`, `relevant`). Its tag is not a WotC
-  bracket: 4 Game Changers → `R`, Winter Orb alone → `R`, Time Warp alone → `C`; Thassa's Oracle +
-  Demonic Consultation is `definitelyTwoCard` though it produces "Win the game", not an "Infinite …"
-  feature. `definitelyTwoCard` misses well-known pairs (Dualcaster Mage + Twinflame, Aggravated Assault +
-  Savage Ventmaw are only `arguablyTwoCard`) and is true for some three-card combos with the commander
-  (Aminatou + Spark Double + Oath of Teferi); probed 2026-12-15. Trimmed reply: `tests/fixtures/spellbook_estimate_thoracle.json`.
+- `POST /estimate-bracket`, same body as `/find-my-combos` (client `spellbook.estimate_bracket`). Returns
+  `bracket` (as above, for the deck), `verdicts[]` (`allowed`, `judgement_call` or `not_allowed` per bracket) and
+  `reasons[]`: a `rule`, the `cards` or combo ids (`variants`) that trigger it, and the brackets it rules out.
+  `mass_land_denial` names every such card. `extra_turn_cards` appears only from two cards up, so a lone Time
+  Warp isn't reported. Planeswalkers whose ultimates do either sit under `unlikely_*`. Use full `A // B` names: a
+  front-face name is silently ignored. Trimmed replies: `tests/fixtures/spellbook_*.json`.
+- It misses combos: Hive Mind + Pact of the Titan isn't in the database (2026-12-30).
+
 ## EDHREC — `https://json.edhrec.com/pages`
 
 No auth, no documentation; these are the JSON files the edhrec.com site loads (found 2026-10-09).
@@ -334,5 +351,4 @@ Archidekt is a Next.js app. Fetch a page (deck, folder, collection), collect its
 Page-specific features (folders, collection import) live in bundles that only load on that page, so
 fetch the relevant page first. That's how `massUpdate`, `modifyCards/v2` and `token/refresh` were found.
 The deck-editing actions (`add`/`modify`/`remove`) are in `_app-*.js`, in `prepareSave` / `makeSaveRequest`.
-Collection CSV import (`/api/collection/upload/v2/`, form upload) and text import
-(`/api/collection/textImport/`) exist but haven't been exercised.
+Collection text import (`/api/collection/textImport/`) exists but hasn't been exercised.
