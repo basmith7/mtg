@@ -130,6 +130,21 @@ item `ARCHIDEKT_OP_ITEM`, which prompts.
 - **Tag a deck:** `POST /api/decks/tagRelations/` `{"deck", "tag": <tag id>, "position"}`.
 - Deleting (not used yet): `POST /api/decks/folders/deleteItems/`.
 
+### Collection tags and import (used 2026-12-30)
+One tag per physical deck or pile records where each card is. No client yet; these are raw calls.
+- **Create a tag:** `POST /api/collection/tags/` `{"tagname", "tagcolor": "#rrggbb"}` → `id`. Names are capped at
+  32 characters. `PATCH /api/collection/modifyTag/{id}/` (same fields) renames or recolours one.
+- **Edit entries:** `PATCH /api/collection/bulk/` `{"modifications": {"tags": [<tag id>], "quantity": 1},
+  "ids": [<entry id>, ...], "tagOption": "replace"}`, at most 25 ids a call; omitted fields are kept.
+- **CSV import:** `POST /api/collection/upload/v2/`, multipart: `file`, `fileType=csv`, `columns[0]=quantity`,
+  `columns[1]=uid`, `columns[2]=modifier`, `columns[3]=tags`, `chunk=1`, `chunkSize`, `ifFound=add`, `skip=true`,
+  `defaultGame=1`, `defaultLanguage=1`, `defaultCondition=1`, `skipAmbiguousImports=true`. 300 rows a call worked.
+  Each row became its own entry (the same printing under two tags stays separate) and returns its `id`. A tag that
+  doesn't exist yet is dropped with a "not found" error while the card still imports, so create tags first.
+- Entries carry tag ids in `tags`; every page of the collection lists the id-to-name map under `tags`.
+- Jumpstart decklists with Scryfall ids: MTGJSON `https://mtgjson.com/api/v5/decks/<Name>_<JMP|J22|J25>.json`
+  (names in `DeckList.json`); commander precons are there too.
+
 ### Descriptions and primers
 Descriptions are **Quill delta** JSON stored as a string: `{"ops": [{"insert": "text"}, ...]}`.
 - Bold: `{"insert": "x", "attributes": {"bold": true}}`.
@@ -336,5 +351,4 @@ Archidekt is a Next.js app. Fetch a page (deck, folder, collection), collect its
 Page-specific features (folders, collection import) live in bundles that only load on that page, so
 fetch the relevant page first. That's how `massUpdate`, `modifyCards/v2` and `token/refresh` were found.
 The deck-editing actions (`add`/`modify`/`remove`) are in `_app-*.js`, in `prepareSave` / `makeSaveRequest`.
-Collection CSV import (`/api/collection/upload/v2/`, form upload) and text import
-(`/api/collection/textImport/`) exist but haven't been exercised.
+Collection text import (`/api/collection/textImport/`) exists but hasn't been exercised.
