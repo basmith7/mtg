@@ -99,7 +99,7 @@ scripts/originality.py decks/commander/<slug>.txt              # same-99 share, 
 ```
 The checker's `!!` lines are flags, not verdicts: fix them or explain why the deck is still in
 moderation. It asks Commander Spellbook which combos the deck contains and marks an infinite combo
-`FAST` (pieces total mana value 6 or less, or Spellbook rates it Ruthless/Banned), the proxy for "could
+`FAST` (pieces total mana value 6 or less, a two-card win for 4 mana or less, or infinite turns), the proxy for "could
 win on turn 2 or 3". **The primer's combo claims must come from this output**: name every included combo
 that is infinite or wins the game, say what it needs, and don't claim combos the checker didn't list.
 `--near` shows combos one card away (for suggestions, or to avoid leaving one half-built).

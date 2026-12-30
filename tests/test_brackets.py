@@ -6,8 +6,8 @@ MV = {'Thassa\'s Oracle': 2, 'Demonic Consultation': 1, 'Big A': 4, 'Big B': 3}.
 NONE = {'mld': [], 'extra-turn': []}
 
 
-def combo(cards, bracket='Powerful'):
-    return {'cards': cards, 'bracket': bracket}
+def combo(cards, quick=False):
+    return {'cards': cards, 'quick': quick}
 
 
 def gcs(n):
@@ -22,11 +22,11 @@ class FastTest(unittest.TestCase):
     def test_cheap_pieces_are_fast(self):
         self.assertTrue(brackets.is_fast(combo(["Thassa's Oracle", 'Demonic Consultation']), MV))
 
-    def test_seven_mana_powerful_combo_is_not_fast(self):
+    def test_seven_mana_combo_is_not_fast(self):
         self.assertFalse(brackets.is_fast(combo(['Big A', 'Big B']), MV))
 
-    def test_ruthless_is_fast_whatever_it_costs(self):
-        self.assertTrue(brackets.is_fast(combo(['Big A', 'Big B'], 'Ruthless'), MV))
+    def test_a_quick_combo_is_fast_whatever_its_pieces_cost(self):
+        self.assertTrue(brackets.is_fast(combo(['Big A', 'Big B'], quick=True), MV))
 
     def test_unknown_mana_value_counts_as_fast(self):
         self.assertTrue(brackets.is_fast(combo(['Big A', 'Mystery Card']), MV))
@@ -80,10 +80,11 @@ class FlagsTest(unittest.TestCase):
     def test_spellbook_flags_win_over_patterns(self):
         classified = {'Armageddon': frozenset({'mld'}), 'Winter Orb': frozenset({'stax'}),
                       'Time Warp': frozenset({'extra-turn'})}
-        sb = [{'name': 'Armageddon', 'mass_land_denial': False, 'extra_turn': False},
-              {'name': 'Winter Orb', 'mass_land_denial': True, 'extra_turn': False}]
-        fl = brackets.flags(classified, sb)
+        fl = brackets.flags(classified, {'bracket': 5, 'mld': ['Winter Orb'], 'extra_turns': []})
         self.assertEqual((fl['mld'], fl['extra-turn'], fl['stax']), (['Winter Orb'], ['Time Warp'], ['Winter Orb']))
+        fl = brackets.flags(classified, {'bracket': 5, 'mld': [], 'extra_turns': ['Armageddon', 'Winter Orb']})
+        self.assertEqual((fl['mld'], fl['extra-turn']), ([], ['Armageddon', 'Winter Orb']))
+        self.assertEqual(brackets.flags(classified)['mld'], ['Armageddon'])
 
 
 def table(**tags):
@@ -119,9 +120,10 @@ class PitchTest(unittest.TestCase):
 
 class LineTest(unittest.TestCase):
     def test_line_shows_all_three_labels(self):
-        sb = {'tag': 'R', 'name': 'Ruthless'}
+        sb = {'bracket': 4}
         self.assertEqual(brackets.line((4, ['4 Game Changers']), sb, (True, [])),
-                         'bracket: Official B4 (4 Game Changers) · Spellbook R (Ruthless) · House 3.75 ✓')
+                         'bracket: Official B4 (4 Game Changers) · Spellbook B4 · House 3.75 ✓')
+        self.assertIn('no bracket (banned card)', brackets.line((2, ['x']), {'bracket': None}, (True, [])))
         self.assertIn('Spellbook unavailable', brackets.line((2, ['x']), 'unavailable', (False, ['y'])))
 
 

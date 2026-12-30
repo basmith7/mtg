@@ -32,8 +32,8 @@ efficient:
 - **Two bracket labels.** Official Bracket 3 allows at most 3 Game Changers, so the house's "around 4"
   is officially B4. Printing both keeps the pregame conversation honest without changing the house
   rule; RULES.md says `Official B4 · House 3.75 ✓` is a normal result.
-- **Spellbook informs, our code decides.** `/estimate-bracket` uses its own scale (4 Game Changers or
-  Winter Orb alone → Ruthless), so only its per-card and per-combo flags feed `brackets.official`.
+- **Spellbook informs, our code decides.** Its bracket is printed for information. `brackets.official` takes only
+  its card flags (`/estimate-bracket`) and combos (`/find-my-combos`), because intent is the player's call.
 - **Table feel is its own script.** `check_commander.py`'s `!!` lines mean "this list has a problem"
   (legality, colour, a house rule); salt and solitaire play are judgement calls, not problems.
 - **One skill owns deckbuilding.** Discovery, gems, table feel and originality are steps in
@@ -55,8 +55,8 @@ Enforced by structure or code:
   names or commanders, game ids or meta. That tooling lives in `~/Projects/mtg-table` (no remote,
   `replays/` gitignored) and imports `mtg`, never the reverse. Tests use invented seats.
 - **Every bracket `!!` comes from `brackets.house`**; the fast-infinite-combo rule is
-  `brackets.is_fast` (pieces total 6 mana or less, an unknown mana value, or Spellbook says
-  Ruthless/Banned).
+  `brackets.is_fast` (pieces total 6 mana or less, an unknown mana value, a two-card win for 4 mana or
+  less, or infinite turns).
 - **Universes Beyond stays out of discovery and challenge pools** unless `--allow-ub`
   (`discovery.legal`), matching the profile.
 - **The MCP server's EDHREC module is off** (`.mcp.json`), so all EDHREC traffic goes through

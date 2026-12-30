@@ -47,7 +47,7 @@ flavour word or year) and the Scryfall query for its pool. Build from that query
    sevens, commander on curve, recast after removal). Fix shortfalls.
 3. **Check legality and combos.** `scripts/check_commander.py <file> --near` must show no `!!` lines:
    fix them or justify them (the rule is moderation). Fun late combos are fine; fast infinite combos
-   (pieces totalling 6 MV or less, or rated Ruthless/Banned by Spellbook) are not. `--near` shows
+   (pieces totalling 6 MV or less, a two-card win for 4 mana or less, or infinite turns) are not. `--near` shows
    combos one card away, for suggestions or to avoid half-building one.
    Its bracket line shows the official, Spellbook and house verdicts; *Before a game* says how to read it.
 4. **Check how it feels to the table.** `scripts/table_feel.py <file>` shows salt, how much of the deck

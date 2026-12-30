@@ -29,7 +29,11 @@ def feel(path, max_gc):
     spells = [n for n in cards if n in data and not is_land(data[n])]
     classified = {n: patterns.classify(data[n]) for n in spells}
     est = spellbook.estimate_bracket(cmdrs, list(cards))
-    fl = brackets.flags(classified, est and est['cards'])
+    try:
+        combos = spellbook.find_combos(cmdrs, list(cards))['included']
+    except (OSError, KeyError, TypeError):  # network down or an unexpected response
+        combos = None
+    fl = brackets.flags(classified, est)
     gcs = [n for n in cards if data.get(n, {}).get('game_changer')]
     house = brackets.house(gcs, fl, [], max_gc)  # fast infinite combos are check_commander's to find
     salt = scores.salt_summary(spells, edhrec.salt(spells))
@@ -48,8 +52,8 @@ def feel(path, max_gc):
         if names or tag in ALWAYS:
             kinds.append(f'{label} {len(names)}' + (f' ({", ".join(names)})' if 0 < len(names) <= NAME_UP_TO else ''))
     print(f'   table: {share:.0%} of spells touch other players · ' + ' · '.join(kinds))
-    if est:
-        print(f'   Rule 0: "{brackets.pitch(brackets.official(gcs, fl, est["combos"]), house, fl, salt, share)}"')
+    if est and combos is not None:
+        print(f'   Rule 0: "{brackets.pitch(brackets.official(gcs, fl, combos), house, fl, salt, share)}"')
     else:  # a missed combo or land-denial card would make the sentence untrue
         print('   Rule 0: skipped, Spellbook unavailable')
 

@@ -11,10 +11,11 @@ within the commanders', at most --max-gc Game Changers, and no Universes-Beyond-
 
 Then asks Commander Spellbook which combos the deck contains (network; --no-combos skips it).
 Combos are fine if they're fun and late (house rule, RULES.md). A combo is FAST when its pieces total mana
-value 6 or less, or Spellbook rates it Ruthless or Banned; a fast infinite combo is a problem (`!!`).
+value 6 or less, or it is a two-card win for 4 mana or less, or infinite turns; a fast infinite combo
+is a problem (`!!`).
 --near also lists combos missing one card. Primers should take their combo claims from this output.
 
-The bracket line shows the official WotC bracket, Spellbook's own tag (information only) and the house
+The bracket line shows the official WotC bracket, Spellbook's own estimate (information only) and the house
 verdict (RULES.md: Game Changers, no mass land denial, no extra-turn chains, no fast infinite combo).
 Official Bracket 4 alone is not a problem; a house failure is. Its land-denial, extra-turn and
 combo reasons are text-pattern or Spellbook flags, so read the card before repeating the bracket to anyone.
@@ -43,7 +44,8 @@ def show_combos(cmdrs, cards, data, near):
     def show(c, tag=''):
         t = brackets.total_mv(c, mv)
         fast = ' FAST' if brackets.is_fast(c, mv) else ''
-        out.append(f'   {tag}{" + ".join(c["cards"])} [{c["bracket"]}] total MV {"?" if t is None else t}{fast}')
+        bracket = f'B{c["bracket"]}' if c['bracket'] else 'banned'
+        out.append(f'   {tag}{" + ".join(c["cards"])} [{bracket}] total MV {"?" if t is None else t}{fast}')
         out.append(f'      -> {"; ".join(c["results"])}')
         needs = c['templates'] + ([c['prerequisites'].replace('\n', ' ')] if c['prerequisites'] else [])
         if needs and not tag:
@@ -99,7 +101,7 @@ def check(path, max_gc, allow_ub, combos=True, near=False):
     if not allow_ub:
         problems += [f'Universes Beyond: {c}' for c in scryfall.ub_only([n for n in cards if n in data]) if c not in cmdrs]
     print(f'{name}: {total} cards, {lands} lands, Game Changers {len(gcs)}: {", ".join(gcs) or "-"}')
-    est, sb, found, combo_lines = None, 'skipped', [], []
+    est, sb, found, combo_lines = None, 'skipped', None, []
     if combos:
         est = spellbook.estimate_bracket(cmdrs, list(cards))
         sb = est or 'unavailable'
@@ -107,11 +109,11 @@ def check(path, max_gc, allow_ub, combos=True, near=False):
             found, combo_lines = show_combos(cmdrs, cards, data, near)
         except (OSError, KeyError, TypeError) as e:  # network down or an unexpected response
             combo_lines = [f'   combos: Spellbook unavailable ({e})']
-    fl = brackets.flags({n: patterns.classify(data[n]) for n in cards if n in data}, est and est['cards'])
-    official = brackets.official(gcs, fl, est['combos'] if est else [])
-    if not est:
+    fl = brackets.flags({n: patterns.classify(data[n]) for n in cards if n in data}, est)
+    official = brackets.official(gcs, fl, found or [])
+    if found is None:
         official[1].append('combos not checked')
-    house = brackets.house(gcs, fl, found, max_gc)
+    house = brackets.house(gcs, fl, found or [], max_gc)
     problems += house[1]
     print('   ' + brackets.line(official, sb, house))
     print('   curve ' + '  '.join(f'{k}{"+" if k == 7 else ""}:{curve[k]}' for k in range(8)))

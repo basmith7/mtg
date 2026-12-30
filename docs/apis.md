@@ -171,7 +171,9 @@ nothing over the above.
 
 ## Commander Spellbook — `https://backend.commanderspellbook.com`
 
-Public, no auth. OpenAPI schema (Swagger) at `/schema/`; client is `mtg/spellbook.py`. Checked 2026-10-09.
+Public, no auth. OpenAPI schema (Swagger) at `/schema/`; client is `mtg/spellbook.py`. Checked 2026-12-30.
+The backend is open source (github.com/SpaceCowMedia/commander-spellbook-backend); the bracket rules are
+`estimate_bracket` in `backend/spellbook/models/variant.py`.
 
 - `POST /find-my-combos` with `{"commanders": [{"card": "Name"}], "main": [{"card": "Name", "quantity": 1}]}`
   (`text/plain` decklist bodies also work). Use exact card names; list the commander under `commanders` only.
@@ -181,25 +183,25 @@ Public, no auth. OpenAPI schema (Swagger) at `/schema/`; client is `mtg/spellboo
 - Each variant (combo) has: `id` (page is `https://commanderspellbook.com/combo/<id>/`), `uses[]`
   (`card.name`, `quantity`, `zoneLocations`, `mustBeCommander`), `requires[]` (non-card templates such as
   "a creature"), `produces[]` (`feature.name`, `feature.status`, e.g. "Infinite damage"),
-  `bracketTag`, `easyPrerequisites`, `notablePrerequisites`, `manaNeeded`, `manaValueNeeded`,
+  `bracket`, `easyPrerequisites`, `notablePrerequisites`, `manaNeeded`, `manaValueNeeded`,
   `description` (steps), `popularity`, `legalities`, `prices`.
 - `produces` includes helper features (`status` `H`, e.g. "Infinite creature ETB") alongside the headline
-  ones (`S` standalone); the client shows non-helper results. Feature names beginning "Infinite" are how
+  ones (`S` standalone, `C` contextual: useful only with another card); the client shows non-helper results. Feature names beginning "Infinite" are how
   `check_commander.py` spots infinite combos.
-- `bracketTag`: C Core, E Exhibition, O Oddball, P Powerful, S Spicy, R Ruthless, B Banned (Spellbook's
-  own tiers, not the same as the house "B3.75"). No mana values come back; the checker gets them from Scryfall.
+- `bracket`: the lowest WotC bracket (1-5) that allows the combo or leaves it to a judgement call, `null` when none
+  does. A pair with notable prerequisites is a judgement call, so Dualcaster Mage + Twinflame says 1. Until
+  2026-12-22 this was `bracketTag`, a letter (E C O P S R B). No mana values come back; the checker gets them
+  from Scryfall.
 - Combo names in `uses` are sometimes a face name only; `uses` can also list a combo's commander.
 - Cheap to call (one request per deck, ~1 s); no rate limit hit so far.
-- `POST /estimate-bracket`, same body as `/find-my-combos` (probed 2026-10-24; client
-  `spellbook.estimate_bracket`). Returns `bracketTag` (the deck's tag on the scale above), `cards[]`
-  (only cards it flags: `card.name`, `gameChanger`, `massLandDenial`, `extraTurn`, `banned`) and
-  `combos[]` (`combo` is a full variant; beside it `definitelyTwoCard`, `arguablyTwoCard`, `speed`
-  (small int), `lock`, `massLandDenial`, `extraTurn`, `skipTurns`, `relevant`). Its tag is not a WotC
-  bracket: 4 Game Changers → `R`, Winter Orb alone → `R`, Time Warp alone → `C`; Thassa's Oracle +
-  Demonic Consultation is `definitelyTwoCard` though it produces "Win the game", not an "Infinite …"
-  feature. `definitelyTwoCard` misses well-known pairs (Dualcaster Mage + Twinflame, Aggravated Assault +
-  Savage Ventmaw are only `arguablyTwoCard`) and is true for some three-card combos with the commander
-  (Aminatou + Spark Double + Oath of Teferi); probed 2026-12-15. Trimmed reply: `tests/fixtures/spellbook_estimate_thoracle.json`.
+- `POST /estimate-bracket`, same body as `/find-my-combos` (client `spellbook.estimate_bracket`). Returns
+  `bracket` (as above, for the deck), `verdicts[]` (`allowed`, `judgement_call` or `not_allowed` per bracket) and
+  `reasons[]`: a `rule`, the `cards` or combo ids (`variants`) that trigger it, and the brackets it rules out.
+  `mass_land_denial` names every such card. `extra_turn_cards` appears only from two cards up, so a lone Time
+  Warp isn't reported. Planeswalkers whose ultimates do either sit under `unlikely_*`. Use full `A // B` names: a
+  front-face name is silently ignored. Trimmed replies: `tests/fixtures/spellbook_*.json`.
+- It misses combos: Hive Mind + Pact of the Titan isn't in the database (2026-12-30).
+
 ## EDHREC — `https://json.edhrec.com/pages`
 
 No auth, no documentation; these are the JSON files the edhrec.com site loads (found 2026-10-09).
